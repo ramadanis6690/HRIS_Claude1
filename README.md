@@ -24,11 +24,29 @@ Butuh Node 22 dan PostgreSQL 16.
 ```bash
 npm install
 sudo -u postgres SANDI_PEMILIK=... SANDI_APP=... DATABASES="hris hris_tes" bash scripts/siapkan-db.sh
-cp deploy/env.contoh .env     # lalu sesuaikan: HRIS_LINGKUNGAN=pengembangan, DATABASE_URL..., HRIS_DIR_BERKAS=./var/berkas
+cp .env.contoh .env           # lalu isi kedua kata sandi dari langkah sebelumnya
 npm run migrasi
 npm run isi-contoh            # 20 pegawai contoh, sandi Contoh#2026
 npm run dev                   # server :3000 + tampilan :5173
 ```
+
+### Windows (PowerShell)
+
+`siapkan-db.sh` butuh bash, jadi di Windows pakai `scripts/siapkan-db.sql`. `npm run migrasi` memanggil `psql`, sehingga folder `bin` PostgreSQL harus ada di PATH.
+
+```powershell
+nvm install 22; nvm use 22                 # atau pasang Node 22 LTS langsung; node --version harus v22.x
+$env:Path += ";C:\Program Files\PostgreSQL\16\bin"    # berlaku untuk jendela PowerShell ini saja
+git clone https://github.com/ramadanis6690/HRIS_Claude1.git; cd HRIS_Claude1
+npm install
+psql -U postgres -v sandi_pemilik=GANTI1 -v sandi_app=GANTI2 -f scripts/siapkan-db.sql
+Copy-Item .env.contoh .env; notepad .env   # isi kedua kata sandi tadi
+npm run migrasi
+npm run isi-contoh
+npm run dev                                # lalu buka http://localhost:5173
+```
+
+Bila npm menolak menjalankan skrip pemasangan `argon2` atau `esbuild`, izinkan keduanya lalu ulangi `npm install`.
 
 Akun contoh: `C0010` Super Admin, `C0009` Admin HRD, `C0011` Admin Payroll, `C0012` Admin Finance, `C0013` Auditor, `C0004` Manager KSU, `C0002` Direktur, `C0014` Staff.
 

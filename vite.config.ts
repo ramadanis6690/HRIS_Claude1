@@ -14,7 +14,8 @@ export default defineConfig({
   server: {
     port: 5173,
     proxy: {
-      '/api': 'http://127.0.0.1:3000',
+      // xfwd: server membandingkan Origin dengan X-Forwarded-Host (pemeriksaan asal di main.ts).
+      '/api': { target: 'http://127.0.0.1:3000', xfwd: true },
     },
   },
 });
